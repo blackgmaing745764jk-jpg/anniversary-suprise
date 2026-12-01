@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;
+ display:flex;align-items:center;justify-content:center;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#fff0f5,#ffe0eb);
+ color:#b83265;text-align:center;padding:20px
+}
+.card{
+ width:100%;max-width:420px;background:white;
+ padding:30px 22px;border-radius:25px;
+ box-shadow:0 10px 40px #d96b9b35;
+ position:relative;z-index:2
+}
+h1{font-size:27px}
+p{line-height:1.8}
+input{
+ width:100%;padding:14px;border:2px solid pink;
+ border-radius:12px;font-size:17px;margin:12px 0
+}
+button{
+ border:0;border-radius:30px;padding:13px 25px;
+ margin:7px;background:#ed5792;color:white;
+ font-size:17px;cursor:pointer
+}
+button:active{transform:scale(.95)}
+.heart{
+ position:fixed;top:-30px;animation:fall 6s linear infinite;
+ color:#ff6b9d;font-size:23px;z-index:1
+}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.gifts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gift{
+ background:linear-gradient(135deg,#ff8db5,#e83f83);
+ border-radius:15px;padding:25px 8px;color:white;
+ font-size:30px
+}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+<div style="color:#3284dc">💎 Premium | Developer-Thuya</div>
+<h1>သဲလေးရေ ❤️</h1>
+<div id="app">
+<p>မင်းကိုယ့်ရဲ့ကမ္ဘာလေးထဲကို ရောက်လာပြီပဲ။</p>
+<p>ကိုယ်တို့ရဲ့ အမှတ်တရနေ့ကို ထည့်ပေးပါနော်။</p>
+<input id="date" placeholder="ရက်-လ-နှစ်">
+<button onclick="checkDate()">ဝင်မယ် ❤️</button>
+</div>
+</div>
+<script>
+let step=0,wrong=0,chosen=false;
+function show(html){document.getElementById('app').innerHTML=html}
+function checkDate(){
+if(document.getElementById('date').value==="26-11-2026"){
+show('<h1 id="name"></h1><p>မင်းကို ကိုယ်ဘယ်လောက်ချစ်ကြောင်း သိချင်လား ❤️</p><button onclick="password()">သိချင်တယ်</button>');
+let s="Aye Aye phyo",i=0;
+let t=setInterval(()=>{document.getElementById('name').textContent+=s[i++]||'';if(i>s.length)clearInterval(t)},180)
+}else alert("ရက်စွဲ မမှန်သေးဘူးနော် ❤️")
+}
+function password(){
+show('<p>💎 Premium | Developer Thuya</p><p>အာဘွားး Voice နဲ့လာပေးပါ 😘</p><input id="pass" placeholder="Password"><button onclick="checkPass()">ဝင်မယ်</button>')
+}
+function checkPass(){
+if(document.getElementById('pass').value==="201016"){
+show('<p>မေးခွန်းအနည်းငယ် မေးကြည့်မယ်နော်။ မှန်ရင် Gift ပေးမယ် ❤️</p><button onclick="question1()">ဖြေမယ်</button><button onclick="nope()">မဖြေဘူး</button>')
+}else alert("Password မှားနေတယ်နော်")
+}
+function nope(){
+show('<p>သဲလေး မင်းလက်လျှော့တော့မလို့လား။</p><button onclick="question1()">ဖြေမယ် ❤️</button>')
+}
+function question1(){
+show('<p>ကိုယ့်မွေးနေ့ကို သိသလား။</p><input id="answer" placeholder="ရက်.ခုနှစ်"><button onclick="q1()">ဖြေမယ်</button>')
+}
+function fail(msg){
+show('<h2>'+msg+'</h2><button onclick="telegram()">ကိုကို့ဆီသွားရန်</button>')
+}
+function telegram(){location.href="https://t.me/FXH_bake"}
+function q1(){
+if(document.getElementById('answer').value==="17.2009")question2();
+else fail("အေပေါ့ ဘယ်သိမလဲ ကိုကို့ကို ချစ်မှမချစ်တာ။ တကယ်ဝမ်းနည်းမိပါတယ်။")
+}
+function question2(){
+show('<p>ကိုကို့အကြိုက်ဆုံးအရောင်က ဘာလဲ။</p>'+['အနီရောင်','အစိမ်းရောင်','အနက်ရောင်','အစိမ်းရင့်','အနီရင့်','အုတ်ခဲကျိုးရောင်'].map(x=>'<button onclick="q2(this)" style="display:block;width:100%">'+x+'</button>').join(''))
+}
+function q2(b){
+if(b.textContent==="အုတ်ခဲကျိုးရောင်")question3();
+else fail("မသိပြန်ဘူးလား 😢")
+}
+function question3(){
+show('<p>ကိုကို့မှာ ဘယ်ရောဂါရှိလဲ။</p>'+['ကင်ဆာ','ကျောက်ကပ်','အသည်းရောင်','ကင်ဆာ-နှလုံးရောဂါ','ကင်ဆာ-ကျောက်ကပ်','ကင်ဆာ-အသည်းရောင်','ကင်ဆာ-ACDE ရောဂါ'].map(x=>'<button onclick="q3(this)" style="display:block;width:100%">'+x+'</button>').join(''))
+}
+function q3(b){
+if(b.textContent==="ကင်ဆာ-ACDE ရောဂါ"){
+show('<h2>တော်လိုက်တာ ငါ့ခလေးလေး ❤️</h2><button onclick="gifts()">Gift Way 🎁</button>')
+}else fail("ဟူးး စိတ်ဆင်းရဲတယ်။ မသိဘူးလားလို့။")
+}
+function gifts(){
+chosen=false;
+show('<h2>သဲလေးအတွက် လက်ဆောင် 🎁</h2><p>တစ်ခုပဲ ရွေးရမယ်နော်</p><div class="gifts">'+Array.from({length:5},(_,i)=>'<button class="gift" onclick="pick('+i+')">🎁</button>').join('')+'</div><p id="result"></p><button onclick="telegram()">ကိုကို့ဆီသွားရန်</button>')
+}
+function pick(i){
+if(chosen){document.getElementById('result').textContent="ဟိတ် တစ်ခုပဲလေ ဘာလဲခိုးကြောင်ခိုးဝှက်နဲ့";return}
+chosen=true;
+let gifts=["မုန့်ပါဆယ်","3 0 0 0","2 0 0 0","30000","50    ."];
+document.getElementById('result').innerHTML="သဲလေးရဲ့လက်ဆောင်က ❤️<h2>"+gifts[i]+"</h2><p>Screenshot ရိုက်ပြီး ကိုကို့ဆီပို့နော်</p>"
+}
+for(let i=0;i<15;i++){
+let h=document.createElement('div');h.className='heart';h.textContent='♥';
+h.style.left=Math.random()*100+'%';
+h.style.animationDelay=Math.random()*6+'s';
+document.body.appendChild(h)
+}
+</script>
+</body>
+</html>
