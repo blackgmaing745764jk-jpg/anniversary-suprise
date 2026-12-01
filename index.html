@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Anniversary ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,#fff0f5,#ffe0ec,#fff);font-family:Arial,sans-serif;color:#a83263;text-align:center;overflow-x:hidden}
+main{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:100%;max-width:430px;background:#ffffffdf;border:1px solid #ffc1d5;border-radius:28px;padding:30px 22px;box-shadow:0 12px 40px #d85b8b30}
+h1{font-size:27px}
+p{line-height:1.8}
+input{width:100%;padding:15px;border:1px solid #ed9bb9;border-radius:14px;font-size:18px;text-align:center;margin:12px 0}
+button{border:0;border-radius:25px;background:linear-gradient(90deg,#ed70a0,#bd4c83);color:white;padding:14px 25px;font-size:17px;margin:8px;cursor:pointer}
+.heart{position:fixed;top:-30px;animation:fall 7s linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+<div class="card" id="start">
+<h1>💗 သဲလေးရေ 💗</h1>
+<p>မင်းကိုယ့်ရဲ့ကမ္ဘာလေးထဲကို ရောက်လာပြီပဲ။</p>
+<p>ဒီနေ့လေးက ငါတို့နှစ်ယောက်အတွက် အမှတ်တရနေ့လေးပါ။</p>
+<h3>ကျွန်တော်တို့ရဲ့ Anniversary Date လေးထည့်ပေးပါ ❤️</h3>
+<input id="date" placeholder="DD-MM-YYYY">
+<button onclick="checkDate()">ဖွင့်ကြည့်မယ် 💕</button>
+<p id="error"></p>
+</div>
+<div class="card hidden" id="love">
+<h1>🌸 Aye Aye phyo 🌸</h1>
+<p>မင်းဟာ ကိုယ့်ဘဝထဲက အလှဆုံးလက်ဆောင်လေးပါ။</p>
+<p>အမြဲတမ်း ချစ်နေမယ်နော်။ ❤️</p>
+<button onclick="next()">သွားမယ် 💗</button>
+</div>
+<div class="card hidden" id="pass">
+<h1>💋 အာဘွားလေးပေးပါဦး</h1>
+<p>အာဘွားး Voice နဲ့လာပေးပါ ❤️</p>
+<input id="password" type="password" placeholder="Password">
+<button onclick="checkPass()">Unlock 🔐</button>
+<p id="passError"></p>
+</div>
+<div class="card hidden" id="quiz">
+<h1>💕 မင်းအကြောင်းလေးတွေ</h1>
+<p>၁။ မင်းမွေးနေ့က ဘယ်နေ့လဲ?</p>
+<input id="birthday" placeholder="ဥပမာ 10.2009">
+<button onclick="answer1()">ဖြေမယ်</button>
+<p id="qerror"></p>
+</div>
+<div class="card hidden" id="gift">
+<h1>🎁 မင်းအတွက် လက်ဆောင်လေး</h1>
+<p>ကြိုက်တဲ့လက်ဆောင်တစ်ခု ရွေးလိုက်ပါနော် ❤️</p>
+<div id="gifts"></div>
+</div>
+</div>
+</main>
+<script>
+function show(id){document.querySelectorAll('.card').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
+function checkDate(){if(document.getElementById('date').value.trim()==='26-11-2026'){show('love')}else{document.getElementById('error').textContent='Date လေး မှန်အောင် ပြန်ထည့်ပေးပါဦးနော် 💗'}}
+function next(){show('pass')}
+function checkPass(){if(document.getElementById('password').value==='201016'){show('quiz')}else{document.getElementById('passError').textContent='Password မှားနေတယ်နော် 💕'}}
+function answer1(){if(document.getElementById('birthday').value.trim()==='10.2009'){show('gift')}else{document.getElementById('qerror').innerHTML='အဖြေလေး ပြန်စဉ်းစားကြည့်ပါဦးနော်<br><a href="https://t.me/FXH_bake">မသိရင် ဒီမှာမေးပါ 💌</a>'}}
+let labels=['မုန့်ပါဆယ်','3 0 0 0','2 0 0 0','30000','50 .'];
+labels.forEach((x,i)=>{let b=document.createElement('button');b.textContent='🎁 လက်ဆောင် '+(i+1);b.onclick=()=>{if(confirm('ဒီလက်ဆောင်လေးကို ရွေးမှာ သေချာပြီလား?')){alert('ရွေးချယ်မှုလေး အောင်မြင်ပါပြီ ❤️');localStorage.clear();location.reload()}};document.getElementById('gifts').appendChild(b)});
+for(let i=0;i<15;i++){let h=document.createElement('div');h.className='heart';h.textContent='💗';h.style.left=Math.random()*100+'%';h.style.animationDelay=Math.random()*7+'s';document.body.appendChild(h)}
+</script>
+</body>
+</html>
